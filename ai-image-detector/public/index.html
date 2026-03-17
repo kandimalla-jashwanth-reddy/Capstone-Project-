@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI Image Detector</title>
+</head>
+
+<body>
+
+    <h2>AI Image Detection</h2>
+
+    <input type="file" id="imageInput" accept="image/*" />
+    <br><br>
+    <button onclick="checkImage()">Check Image</button>
+
+    <p id="result"></p>
+
+    <script>
+        async function checkImage() {
+            const file = document.getElementById("imageInput").files[0];
+            if (!file) {
+                alert("Please upload an image");
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("image", file);
+
+            document.getElementById("result").innerText = "Checking...";
+
+            const response = await fetch("/check-image", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            document.getElementById("result").innerText =
+                `AI Generated Probability: ${data.ai_probability}%`;
+        }
+    </script>
+
+</body>
+
+</html>
